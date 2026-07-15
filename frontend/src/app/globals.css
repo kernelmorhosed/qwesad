@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --font-geist-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: #000000;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.36'/%3E%3C/svg%3E");
+}
+
+.ambient-lines {
+  background-image:
+    linear-gradient(90deg, transparent 0, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, transparent 0, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(circle at 50% 26%, black, transparent 68%);
+  animation: grid-drift 28s linear infinite;
+}
+
+.equalizer {
+  display: inline-flex;
+  height: 14px;
+  align-items: end;
+  gap: 2px;
+}
+
+.equalizer span {
+  display: block;
+  width: 2px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  transform-origin: bottom;
+}
+
+.equalizer[data-active="true"] span {
+  animation: equalize 0.8s ease-in-out infinite;
+}
+
+.equalizer[data-active="true"] span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.equalizer[data-active="true"] span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.equalizer[data-active="true"] span:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.equalizer[data-active="true"] span:nth-child(5) {
+  animation-delay: 0.48s;
+}
+
+.orbital {
+  animation: float 7s ease-in-out infinite;
+}
+
+.record-cover::after {
+  position: absolute;
+  inset: -45%;
+  content: "";
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.35) 50%, transparent 58%);
+  transform: translateX(-70%) rotate(12deg);
+}
+
+.record-cover[data-active="true"]::after {
+  animation: cover-sheen 2.6s ease-in-out infinite;
+}
+
+.gopher-card::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: 7px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 38%, rgba(255, 255, 255, 0.035)),
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.1), transparent 34%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+.gopher-photo {
+  filter: grayscale(1) invert(1) contrast(1.18) brightness(0.86);
+  mix-blend-mode: screen;
+  transform: scale(1.03);
+  animation: gopher-breathe 7s ease-in-out infinite;
+}
+
+@keyframes equalize {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+
+  50% {
+    transform: scaleY(1.95);
+  }
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+
+  100% {
+    background-position: 96px 96px, -96px 96px;
+  }
+}
+
+@keyframes cover-sheen {
+  0%,
+  35% {
+    transform: translateX(-70%) rotate(12deg);
+  }
+
+  70%,
+  100% {
+    transform: translateX(70%) rotate(12deg);
+  }
+}
+
+@keyframes gopher-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.03);
+  }
+
+  50% {
+    transform: translateY(-5px) scale(1.045);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .music-card {
+    position: absolute;
+    top: 92px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .music-card {
+    left: 20px;
+    right: 20px;
+    width: auto;
+  }
+}
