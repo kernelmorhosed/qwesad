@@ -61,7 +61,7 @@ const smoothEase = [0.22, 1, 0.36, 1] as const;
 const tracks = [
   {
     title: "NewL",
-    artist: "code80",
+    artist: "code10",
     album: "NewL",
     src: "/music/code80-newl.mp3",
     duration: 196,
